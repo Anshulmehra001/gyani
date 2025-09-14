@@ -395,9 +395,17 @@ Need help? Here are your options:
 
 1. **Check this README** for common solutions
 2. **Open an Issue** on GitHub for bugs
+<<<<<<< HEAD
 
 ---
 
 **Made for financial education in India**
 
 *Gyani - Making finance accessible, one conversation at a time* 🌟
+=======
+
+
+---
+
+*Gyani - Making finance accessible, one conversation at a time* 🌟
+>>>>>>> f3caad5ee3f504b35a9f25372f86121fb16de0a1
