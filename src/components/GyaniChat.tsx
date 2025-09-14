@@ -59,8 +59,8 @@ export const GyaniChat = ({ initialMessage, onUserResponse }: GyaniChatProps) =>
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          provider: 'openai',
-          model: 'gpt-4o-mini',
+          provider: 'google',
+          model: 'gemini-1.5-flash',
           messages: [
             ...messages.filter(m => !m.isGyani).map(m => ({ role: 'user', content: m.content })),
             { role: 'user', content: currentInput }

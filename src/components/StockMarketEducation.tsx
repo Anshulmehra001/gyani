@@ -209,6 +209,46 @@ const educationModules: StockEducationModule[] = [
       'Understand TDS implications',
       'Plan investments for tax efficiency'
     ]
+  },
+  {
+    id: 'crypto-blockchain',
+    title: 'Cryptocurrency & Blockchain Basics',
+    icon: <Target className="w-6 h-6" />,
+    difficulty: 'Intermediate',
+    duration: '2.5 hours',
+    estimatedTime: 150,
+    topics: ['Blockchain Technology', 'Bitcoin & Altcoins', 'Crypto Exchanges', 'DeFi Basics', 'NFTs & Smart Contracts', 'Crypto Taxation in India'],
+    completed: false,
+    rating: 4.7,
+    studentsEnrolled: 4500,
+    description: 'Comprehensive introduction to cryptocurrency and blockchain technology with focus on Indian regulations and investment opportunities.',
+    learningOutcomes: [
+      'Understand blockchain technology fundamentals',
+      'Learn about major cryptocurrencies and their uses',
+      'Navigate crypto exchanges safely',
+      'Understand Indian crypto regulations and taxation'
+    ],
+    prerequisites: ['Risk Management']
+  },
+  {
+    id: 'behavioral-finance',
+    title: 'Behavioral Finance & Psychology',
+    icon: <Users className="w-6 h-6" />,
+    difficulty: 'Advanced',
+    duration: '3 hours',
+    estimatedTime: 180,
+    topics: ['Cognitive Biases', 'Emotional Trading', 'Market Psychology', 'FOMO & Fear', 'Investor Behavior Patterns', 'Building Discipline'],
+    completed: false,
+    rating: 4.9,
+    studentsEnrolled: 3200,
+    description: 'Master the psychological aspects of investing and trading to make better financial decisions and avoid common behavioral pitfalls.',
+    learningOutcomes: [
+      'Identify and overcome cognitive biases',
+      'Develop emotional discipline in trading',
+      'Understand market sentiment and psychology',
+      'Build systematic decision-making processes'
+    ],
+    prerequisites: ['Fundamental Analysis', 'Technical Analysis']
   }
 ];
 
@@ -216,37 +256,45 @@ const educationModules: StockEducationModule[] = [
 const lessonContent: Record<string, LessonContent[]> = {
   'basics': [
     {
-      title: 'What are Stocks?',
-      content: `Stocks represent ownership shares in a company. When you buy a stock, you become a partial owner of that business and have a claim on its assets and earnings.
+      title: 'What Are Stocks?',
+      content: `A stock represents ownership in a company. When you buy a stock, you become a shareholder and own a small piece of that business.
 
-Think of it like this: Imagine a pizza cut into 100 slices. If a company issues 100 shares and you buy 10 shares, you own 10% of that company - just like owning 10 slices of the pizza!
+**Think of it like this:**
+Imagine a pizza cut into 100 slices. If a company issues 100 shares and you buy 10 shares, you own 10% of that company - just like owning 10 slices of the pizza!
 
-In India, stocks are traded on two main exchanges: NSE (National Stock Exchange) and BSE (Bombay Stock Exchange). Companies list their shares on these exchanges to raise capital from public investors.`,
+**Key Concepts:**
+- **Share:** A unit of ownership in a company
+- **Shareholder:** Someone who owns shares
+- **Market Cap:** Total value of all shares
+- **Dividend:** Profit sharing with shareholders
+
+**Why Do Companies Issue Stocks?**
+Companies sell shares to raise money for growth, expansion, research, or paying off debts. In exchange, they give investors a chance to own part of the business and potentially profit from its success.`,
       keyPoints: [
-        'Stocks = Ownership in a company',
-        'Share price reflects company value',
-        'Dividends = Share of company profits',
-        'Capital appreciation = Stock price increase'
+        'Stocks = Ownership in companies',
+        'Shareholders own pieces of businesses',
+        'Companies issue stocks to raise money',
+        'Stock value reflects company performance'
       ],
       examples: [
-        'Reliance Industries: If you own 100 shares of RIL, you own a tiny part of India\'s largest private company',
-        'TCS: As a shareholder, you benefit when TCS wins big IT contracts and grows'
+        'Buying Tata Motors stock makes you a partial owner of the company',
+        'If TCS performs well, your TCS stock value typically increases'
       ],
       quiz: {
         question: 'What does owning a stock represent?',
         options: [
           'Lending money to a company',
           'Owning a part of the company',
-          'Buying company products',
-          'Working for the company'
+          'Getting a guaranteed return',
+          'Controlling the company completely'
         ],
         correctAnswer: 1,
-        explanation: 'Owning a stock means you own a part of the company and have a claim on its assets and future earnings.'
+        explanation: 'When you buy stock, you become a partial owner (shareholder) of that company, not a lender or controller.'
       }
     },
     {
       title: 'Stock Exchanges: NSE vs BSE',
-      content: `Stock exchanges are like organized marketplaces where buyers and sellers trade stocks. India has two major exchanges:
+      content: `Stock exchanges are marketplaces where stocks are bought and sold. India has two main exchanges:
 
 **NSE (National Stock Exchange):**
 - Established in 1992
@@ -298,6 +346,43 @@ Understanding these timings is crucial for effective trading and investment deci
         'Pre-opening session for price discovery',
         'AMO for placing orders after hours',
         'No trading on weekends and holidays'
+      ]
+    },
+    {
+      title: 'Types of Stock Orders',
+      content: `Understanding different order types is crucial for effective trading:
+
+**Market Order:**
+- Executes immediately at current market price
+- Guarantees execution but not price
+- Best for liquid stocks
+
+**Limit Order:**
+- Sets maximum price to buy or minimum price to sell
+- Guarantees price but not execution
+- Better control over transaction price
+
+**Stop Loss Order:**
+- Triggers when stock reaches specified price
+- Helps limit losses
+- Becomes market order when triggered
+
+**Good Till Cancelled (GTC):**
+- Order remains active until executed or cancelled
+- Maximum validity varies by broker
+
+**Day Order:**
+- Valid only for current trading session
+- Automatically cancelled at market close`,
+      keyPoints: [
+        'Market orders: Immediate execution',
+        'Limit orders: Price control',
+        'Stop loss: Risk management',
+        'Choose order type based on strategy'
+      ],
+      examples: [
+        'Use market order to buy Reliance immediately',
+        'Use limit order to buy HDFC Bank only if price drops to ₹1,500'
       ]
     }
   ],
@@ -353,9 +438,1060 @@ Both indices generally move in the same direction but NIFTY 50 is more diversifi
         'Similar movement to NIFTY',
         'Base value 100 (1978-79)'
       ]
+    },
+    {
+      title: 'Sectoral Indices Understanding',
+      content: `Apart from broad market indices, there are sectoral indices tracking specific industries:
+
+**Major Sectoral Indices:**
+- NIFTY Bank: Banking sector performance
+- NIFTY IT: Information Technology stocks
+- NIFTY Pharma: Pharmaceutical companies
+- NIFTY Auto: Automobile sector
+- NIFTY FMCG: Fast-moving consumer goods
+- NIFTY Metal: Metal and mining companies
+
+**Benefits of Sectoral Indices:**
+- Track specific industry performance
+- Compare sector growth rates
+- Identify sector rotation opportunities
+- Basis for sector-specific ETFs
+
+**Using Sectoral Indices:**
+- Monitor which sectors are outperforming
+- Diversify across different sectors
+- Time sector-specific investments
+- Understand economic trends`,
+      keyPoints: [
+        'Track specific industry performance',
+        'Enable sector-wise comparison',
+        'Help identify rotation opportunities',
+        'Basis for sectoral ETFs'
+      ],
+      examples: [
+        'NIFTY IT often outperforms during technology booms',
+        'NIFTY Bank reflects financial sector health'
+      ]
+    }
+  ],
+  'fundamental-analysis': [
+    {
+      title: 'Understanding Financial Statements',
+      content: `Financial statements are reports that show a company's financial health. There are three main statements:
+
+**1. Balance Sheet:**
+- Shows assets, liabilities, and equity
+- Snapshot of company's financial position
+- Must balance: Assets = Liabilities + Equity
+
+**2. Income Statement (P&L):**
+- Shows revenue, expenses, and profit
+- Performance over a period (quarterly/yearly)
+- Key metric: Net profit margin
+
+**3. Cash Flow Statement:**
+- Shows cash in and out of business
+- Operating, investing, and financing activities
+- Critical for understanding liquidity
+
+**Key Financial Statement Items:**
+- Revenue: Money earned from sales
+- EBITDA: Earnings before interest, tax, depreciation
+- Net Profit: Final profit after all expenses
+- Total Assets: Everything company owns
+- Debt: Money company owes`,
+      keyPoints: [
+        'Balance Sheet: Financial position snapshot',
+        'Income Statement: Profit and loss over time',
+        'Cash Flow: Actual cash movements',
+        'All three statements interconnected'
+      ],
+      examples: [
+        'TCS balance sheet shows ₹2+ lakh crore in assets',
+        'Reliance revenue exceeds ₹8 lakh crore annually'
+      ]
+    },
+    {
+      title: 'Key Financial Ratios',
+      content: `Financial ratios help compare companies and assess their health:
+
+**Valuation Ratios:**
+- P/E (Price-to-Earnings): Share price ÷ Earnings per share
+- P/B (Price-to-Book): Share price ÷ Book value per share
+- PEG Ratio: P/E ÷ Growth rate
+
+**Profitability Ratios:**
+- ROE (Return on Equity): Net profit ÷ Shareholders' equity
+- ROA (Return on Assets): Net profit ÷ Total assets
+- Net Profit Margin: Net profit ÷ Revenue
+
+**Liquidity Ratios:**
+- Current Ratio: Current assets ÷ Current liabilities
+- Quick Ratio: (Current assets - Inventory) ÷ Current liabilities
+
+**Leverage Ratios:**
+- Debt-to-Equity: Total debt ÷ Shareholders' equity
+- Interest Coverage: EBIT ÷ Interest expense`,
+      keyPoints: [
+        'P/E ratio shows valuation multiple',
+        'ROE indicates management efficiency',
+        'Current ratio shows liquidity health',
+        'Debt-to-equity shows financial leverage'
+      ],
+      examples: [
+        'HDFC Bank P/E of 20 means investors pay ₹20 for ₹1 of earnings',
+        'Infosys ROE of 25% means 25% return on shareholders\' money'
+      ]
+    },
+    {
+      title: 'Company Valuation Methods',
+      content: `Several methods exist to determine if a stock is fairly priced:
+
+**1. Discounted Cash Flow (DCF):**
+- Values company based on future cash flows
+- Considers time value of money
+- Most theoretically sound method
+
+**2. Comparable Company Analysis:**
+- Compare with similar companies
+- Use industry average ratios
+- Quick and practical approach
+
+**3. Asset-Based Valuation:**
+- Values company based on assets
+- Book value or liquidation value
+- Better for asset-heavy companies
+
+**4. Dividend Discount Model:**
+- Values based on expected dividends
+- Good for dividend-paying stocks
+- Considers dividend growth rate
+
+**Factors Affecting Valuation:**
+- Industry growth prospects
+- Company's competitive position
+- Management quality
+- Economic conditions
+- Market sentiment`,
+      keyPoints: [
+        'DCF: Most comprehensive method',
+        'Comparable analysis: Quick comparison',
+        'Asset-based: Good for tangible assets',
+        'Multiple methods provide better picture'
+      ],
+      examples: [
+        'DCF might value TCS at ₹4,000 based on future cash flows',
+        'P/E comparison shows if stock is cheap vs peers'
+      ]
+    }
+  ],
+  'technical-analysis': [
+    {
+      title: 'Chart Types and Basics',
+      content: `Technical analysis studies price movements through charts. Different chart types show different information:
+
+**Line Charts:**
+- Connects closing prices
+- Shows overall trend clearly
+- Good for long-term analysis
+
+**Bar Charts:**
+- Shows open, high, low, close (OHLC)
+- More information than line charts
+- Traditional format
+
+**Candlestick Charts:**
+- Most popular format
+- Shows OHLC in candlestick format
+- Green/Red candles for up/down days
+- Body shows open-close range
+- Wicks show high-low range
+
+**Volume Charts:**
+- Shows trading volume
+- Confirms price movements
+- High volume validates breakouts
+
+**Time Frames:**
+- Intraday: 1min, 5min, 15min, 1hour
+- Daily, Weekly, Monthly charts
+- Choose based on trading style`,
+      keyPoints: [
+        'Candlestick charts most informative',
+        'Volume confirms price movements',
+        'Time frame depends on strategy',
+        'Price action tells the story'
+      ],
+      examples: [
+        'Daily NIFTY candlestick chart for swing trading',
+        '5-minute Reliance chart for intraday trading'
+      ]
+    },
+    {
+      title: 'Support and Resistance',
+      content: `Support and resistance are key concepts in technical analysis:
+
+**Support Level:**
+- Price level where stock finds buying interest
+- Previous low points often act as support
+- Psychological round numbers (₹100, ₹500)
+- Strong support means good buying opportunity
+
+**Resistance Level:**
+- Price level where stock faces selling pressure
+- Previous high points often act as resistance
+- Profit booking levels
+- Breakout above resistance is bullish
+
+**Key Characteristics:**
+- More times tested, stronger the level
+- Round numbers often act as support/resistance
+- Volume increases near these levels
+- Role reversal: Support becomes resistance and vice versa
+
+**Trading Strategy:**
+- Buy near support levels
+- Sell near resistance levels
+- Breakout trading above resistance
+- Breakdown trading below support`,
+      keyPoints: [
+        'Support: Where buyers step in',
+        'Resistance: Where sellers emerge',
+        'More tests make levels stronger',
+        'Role reversal after breakouts'
+      ],
+      examples: [
+        'HDFC Bank finds support at ₹1,500 multiple times',
+        'Reliance faces resistance at ₹3,000 level'
+      ]
+    },
+    {
+      title: 'Technical Indicators',
+      content: `Technical indicators are mathematical calculations based on price and volume:
+
+**Trend Indicators:**
+- Moving Averages (SMA, EMA): Trend direction
+- MACD: Momentum and trend changes
+- ADX: Trend strength measurement
+
+**Momentum Oscillators:**
+- RSI (Relative Strength Index): Overbought/oversold
+- Stochastic: Price position in recent range
+- Williams %R: Similar to Stochastic
+
+**Volume Indicators:**
+- OBV (On Balance Volume): Volume-price relationship
+- Volume Moving Average: Average volume trends
+
+**Volatility Indicators:**
+- Bollinger Bands: Price volatility bands
+- ATR (Average True Range): Volatility measurement
+
+**How to Use:**
+- Combine multiple indicators
+- Avoid indicator overload
+- Price action is primary, indicators secondary
+- Practice with paper trading first`,
+      keyPoints: [
+        'Moving averages show trend direction',
+        'RSI indicates overbought/oversold conditions',
+        'Volume confirms price movements',
+        'Combine indicators for better signals'
+      ],
+      examples: [
+        'RSI above 70 suggests TCS might be overbought',
+        '50-day moving average acts as dynamic support'
+      ]
+    }
+  ],
+  'risk-management': [
+    {
+      title: 'Types of Investment Risks',
+      content: `Understanding different types of risks helps in making informed investment decisions:
+
+**Market Risk (Systematic Risk):**
+- Affects entire market
+- Cannot be diversified away
+- Examples: Economic recession, war, pandemic
+- Managed through asset allocation
+
+**Company-Specific Risk (Unsystematic Risk):**
+- Affects individual companies
+- Can be reduced through diversification
+- Examples: Management changes, product failures
+- Research helps minimize this risk
+
+**Liquidity Risk:**
+- Difficulty in selling investments quickly
+- Small-cap stocks have higher liquidity risk
+- Keep emergency funds in liquid assets
+
+**Interest Rate Risk:**
+- Rising rates affect bond prices negatively
+- Also impacts stock valuations
+- Fixed deposits immune to this risk
+
+**Inflation Risk:**
+- Purchasing power erosion
+- Fixed income most affected
+- Equity provides inflation hedge over long term`,
+      keyPoints: [
+        'Market risk affects all investments',
+        'Company risk can be diversified',
+        'Liquidity risk varies by asset',
+        'Inflation erodes purchasing power'
+      ],
+      examples: [
+        '2008 financial crisis affected all stocks (market risk)',
+        'Satyam scandal affected only that company (specific risk)'
+      ]
+    },
+    {
+      title: 'Portfolio Diversification',
+      content: `Diversification is the practice of spreading investments across different assets to reduce risk:
+
+**Diversification Strategies:**
+- Across asset classes (stocks, bonds, real estate)
+- Across sectors (IT, banking, pharma)
+- Across market caps (large, mid, small cap)
+- Across geographies (domestic, international)
+- Across time (SIP for rupee cost averaging)
+
+**Benefits of Diversification:**
+- Reduces portfolio volatility
+- Minimizes impact of poor performers
+- Captures growth from different sectors
+- Provides more stable returns
+
+**Optimal Diversification:**
+- 15-20 stocks across sectors
+- Mix of large, mid, small cap
+- Some debt component for stability
+- International exposure through funds
+
+**Common Mistakes:**
+- Over-diversification (too many holdings)
+- False diversification (similar stocks)
+- Ignoring correlation between holdings
+- Not rebalancing regularly`,
+      keyPoints: [
+        'Spread risk across different assets',
+        '15-20 stocks provide adequate diversification',
+        'Include different sectors and market caps',
+        'Regular rebalancing important'
+      ],
+      examples: [
+        'Portfolio: 40% large cap, 30% mid cap, 20% debt, 10% international',
+        'Sector allocation: 20% IT, 15% banking, 10% pharma, etc.'
+      ]
+    },
+    {
+      title: 'Position Sizing and Stop Loss',
+      content: `Proper position sizing and stop loss are crucial for capital preservation:
+
+**Position Sizing Rules:**
+- Never risk more than 2-3% on single trade
+- Position size = Risk amount ÷ Stop loss distance
+- Larger positions for higher conviction trades
+- Smaller positions for speculative trades
+
+**Stop Loss Strategies:**
+- Technical stop loss: Below support levels
+- Percentage stop loss: Fixed % from entry
+- Trailing stop loss: Moves with favorable price
+- Time-based stop loss: Exit after certain period
+
+**Position Sizing Example:**
+- Portfolio: ₹10 lakh
+- Risk per trade: 2% = ₹20,000
+- Stock price: ₹1,000, Stop loss: ₹950
+- Risk per share: ₹50
+- Position size: ₹20,000 ÷ ₹50 = 400 shares
+
+**Benefits:**
+- Limits losses on individual trades
+- Preserves capital for future opportunities
+- Removes emotional decision making
+- Allows for systematic approach`,
+      keyPoints: [
+        'Risk only 2-3% per trade',
+        'Calculate position size mathematically',
+        'Set stop loss before entering trade',
+        'Trailing stops capture profits'
+      ],
+      examples: [
+        'Buy 400 shares of ₹1,000 stock with ₹950 stop loss',
+        'Trail stop loss from ₹950 to ₹1,050 as stock moves to ₹1,100'
+      ]
+    }
+  ],
+  'mutual-funds': [
+    {
+      title: 'Types of Mutual Funds',
+      content: `Mutual funds pool money from many investors to invest in securities:
+
+**Equity Funds:**
+- Large Cap: Invest in top 100 companies
+- Mid Cap: Companies ranked 101-250
+- Small Cap: Companies ranked 251 onwards
+- Multi-cap: Flexible allocation across caps
+- Sectoral/Thematic: Specific sectors/themes
+
+**Debt Funds:**
+- Liquid Funds: Very short-term (money market)
+- Short Duration: 1-3 years maturity
+- Medium Duration: 3-4 years
+- Long Duration: 7+ years
+- Credit Risk: Lower rated bonds
+
+**Hybrid Funds:**
+- Conservative: 10-25% equity
+- Balanced: 65-80% equity
+- Aggressive: 65-80% equity with arbitrage
+
+**Solution-Oriented:**
+- ELSS: Tax-saving with 3-year lock-in
+- Retirement Funds: Long-term wealth creation
+- Children's Funds: Education/marriage goals`,
+      keyPoints: [
+        'Equity funds for growth over 5+ years',
+        'Debt funds for stable income',
+        'Hybrid funds for balanced approach',
+        'Choose based on risk appetite and goals'
+      ],
+      examples: [
+        'HDFC Top 100 Fund invests in large-cap stocks',
+        'SBI Liquid Fund for parking emergency money'
+      ]
+    },
+    {
+      title: 'SIP vs Lump Sum Investment',
+      content: `Two main ways to invest in mutual funds:
+
+**SIP (Systematic Investment Plan):**
+- Regular monthly/quarterly investments
+- Rupee cost averaging benefit
+- Disciplined investing approach
+- Reduces timing risk
+- Can start with as low as ₹500
+
+**SIP Benefits:**
+- Averages out market volatility
+- Builds investment discipline
+- Reduces emotional investing
+- Power of compounding over time
+- Flexible (can pause/stop anytime)
+
+**Lump Sum Investment:**
+- One-time large investment
+- Better when markets are low
+- Requires market timing skills
+- Higher potential returns if timed well
+- Suitable for sudden windfall money
+
+**When to Choose What:**
+- SIP: Regular income, market uncertainty
+- Lump Sum: Market lows, surplus money
+- Combination: SIP + lump sum during corrections
+
+**SIP Strategy Tips:**
+- Increase SIP amount annually
+- Continue during market downturns
+- Choose equity funds for long-term SIPs`,
+      keyPoints: [
+        'SIP reduces market timing risk',
+        'Lump sum works well in low markets',
+        'SIP builds investment discipline',
+        'Combination approach often best'
+      ],
+      examples: [
+        '₹10,000 monthly SIP for 10 years can build significant wealth',
+        'Lump sum investment during March 2020 crash gave great returns'
+      ]
+    },
+    {
+      title: 'ETF vs Mutual Funds',
+      content: `ETFs and mutual funds are both pooled investment vehicles but with key differences:
+
+**ETFs (Exchange Traded Funds):**
+- Trade on stock exchanges like stocks
+- Lower expense ratios (0.1-0.5%)
+- Real-time pricing during market hours
+- Passive management (track indices)
+- No exit load
+- Minimum investment: 1 unit
+
+**Mutual Funds:**
+- Buy/sell directly with fund house
+- Higher expense ratios (0.5-2.5%)
+- NAV calculated once daily
+- Active/passive management available
+- May have exit loads
+- Minimum investment varies
+
+**ETF Advantages:**
+- Lower costs
+- Transparency (know holdings)
+- Flexibility to trade anytime
+- No fund manager risk
+
+**Mutual Fund Advantages:**
+- Professional management
+- SIP facility readily available
+- No demat account needed
+- Better for small investors
+
+**Popular Indian ETFs:**
+- NIFTY BeES (tracks NIFTY 50)
+- Junior BeES (tracks NIFTY Next 50)
+- Bank BeES (tracks Bank NIFTY)
+- Gold BeES (tracks gold prices)`,
+      keyPoints: [
+        'ETFs have lower costs',
+        'Mutual funds offer active management',
+        'ETFs trade like stocks',
+        'Both suitable for different needs'
+      ],
+      examples: [
+        'NIFTY BeES gives same returns as NIFTY 50 index',
+        'HDFC Top 100 Fund may outperform through stock selection'
+      ]
+    }
+  ],
+  'derivatives': [
+    {
+      title: 'Introduction to Derivatives',
+      content: `Derivatives are financial contracts whose value depends on underlying assets:
+
+**What are Derivatives?**
+- Contracts derived from underlying assets
+- Underlying can be stocks, indices, commodities
+- Used for hedging, speculation, arbitrage
+- Leverage allows large exposure with small capital
+
+**Types of Derivatives:**
+- Futures: Obligation to buy/sell at future date
+- Options: Right (not obligation) to buy/sell
+- Swaps: Exchange of cash flows
+- Forwards: Customized futures contracts
+
+**Key Features:**
+- Leverage: Control large positions with small margin
+- Standardized contracts (except forwards)
+- Mark-to-market settlement
+- Expiry dates (monthly contracts)
+
+**F&O Segment in India:**
+- NSE and BSE offer derivatives trading
+- Cash settled (no physical delivery)
+- SEBI regulated
+- Margin requirements for risk management
+
+**Who Uses Derivatives:**
+- Hedgers: Reduce risk
+- Speculators: Profit from price movements
+- Arbitrageurs: Exploit price differences`,
+      keyPoints: [
+        'Derivatives derive value from underlying assets',
+        'Provide leverage and risk management tools',
+        'Used for hedging and speculation',
+        'Require good understanding before trading'
+      ],
+      examples: [
+        'NIFTY futures to hedge equity portfolio',
+        'Call options to benefit from stock price rise'
+      ]
+    },
+    {
+      title: 'Futures Contracts',
+      content: `Futures are standardized contracts to buy/sell assets at predetermined price and date:
+
+**Futures Contract Specifications:**
+- Lot size: Fixed number of shares/units
+- Expiry: Last Thursday of month
+- Tick size: Minimum price movement
+- Margin: Required capital (10-20% of contract value)
+
+**How Futures Work:**
+- Buy if you expect price to rise
+- Sell if you expect price to fall
+- Daily mark-to-market settlement
+- Can exit before expiry
+
+**Margin System:**
+- Initial margin: Required to open position
+- Maintenance margin: Minimum balance needed
+- Margin call: When balance falls below maintenance
+- Mark-to-market: Daily profit/loss settlement
+
+**Popular Futures Contracts:**
+- NIFTY futures (lot size: 50)
+- Bank NIFTY (lot size: 25)
+- Individual stocks (varies by stock)
+- Currency futures (USD/INR, etc.)
+
+**Risk Management:**
+- Position sizing crucial
+- Stop losses important
+- Understand leverage risks
+- Monitor positions actively`,
+      keyPoints: [
+        'Standardized contracts with fixed specifications',
+        'Daily mark-to-market settlement',
+        'Require margin money, not full value',
+        'High leverage means high risk and reward'
+      ],
+      examples: [
+        'Buy NIFTY futures at 18,000 expecting rise to 18,500',
+        'Hedge portfolio with index futures during volatile times'
+      ]
+    },
+    {
+      title: 'Options Strategies',
+      content: `Options provide right (not obligation) to buy/sell at specific price:
+
+**Basic Option Types:**
+- Call Option: Right to buy
+- Put Option: Right to sell
+- Strike Price: Exercise price
+- Premium: Cost of option
+- Expiry: Last Thursday of month
+
+**Basic Strategies:**
+
+**1. Long Call (Bullish):**
+- Buy call option
+- Profit if stock rises above strike + premium
+- Limited loss (premium paid)
+- Unlimited profit potential
+
+**2. Long Put (Bearish):**
+- Buy put option
+- Profit if stock falls below strike - premium
+- Limited loss (premium paid)
+- High profit potential
+
+**3. Covered Call (Income):**
+- Own stock + sell call option
+- Generate income from premium
+- Limited upside, protected downside
+
+**4. Protective Put (Insurance):**
+- Own stock + buy put option
+- Insurance against downside
+- Costs premium but protects capital
+
+**Advanced Strategies:**
+- Straddle: Buy call + put (volatility play)
+- Strangle: Buy OTM call + put
+- Iron Condor: Limited risk/reward
+- Bull/Bear spreads: Directional with limited risk`,
+      keyPoints: [
+        'Options provide rights, not obligations',
+        'Premium is maximum loss for buyers',
+        'Multiple strategies for different views',
+        'Understand Greeks before trading'
+      ],
+      examples: [
+        'Buy HDFC Bank 1600 call expecting rise above 1650',
+        'Protective put on Reliance shares during results season'
+      ]
+    }
+  ],
+  'taxation': [
+    {
+      title: 'Capital Gains Tax on Stocks',
+      content: `Understanding tax implications is crucial for investment planning:
+
+**Short-Term Capital Gains (STCG):**
+- Holding period: Less than 12 months
+- Tax rate: 15% (plus cess and surcharge)
+- Applies to equity delivery trading
+- No indexation benefit
+
+**Long-Term Capital Gains (LTCG):**
+- Holding period: More than 12 months
+- Tax rate: 10% on gains above ₹1 lakh per year
+- ₹1 lakh exemption per financial year
+- No indexation benefit for equity
+
+**Intraday Trading Tax:**
+- Treated as business income
+- Taxed as per income tax slab
+- Can set off against other business losses
+- Advance tax may be required
+
+**Dividend Tax:**
+- TDS @ 10% on dividends above ₹5,000
+- Taxable as per individual's tax slab
+- No additional tax if total income below basic exemption
+
+**Tax Saving Tips:**
+- Hold stocks for more than 1 year for LTCG
+- Harvest losses to offset gains
+- Use ₹1 lakh LTCG exemption annually
+- Keep proper records of transactions`,
+      keyPoints: [
+        'STCG: 15% for holding < 12 months',
+        'LTCG: 10% on gains above ₹1 lakh annually',
+        'Intraday treated as business income',
+        'Dividends taxed as per tax slab'
+      ],
+      examples: [
+        'Sell TCS shares after 13 months to qualify for LTCG',
+        'Book ₹1 lakh profit annually to use LTCG exemption'
+      ]
+    },
+    {
+      title: 'Mutual Fund Taxation',
+      content: `Mutual fund taxation varies by fund type and holding period:
+
+**Equity Mutual Funds:**
+- STCG (< 12 months): 15%
+- LTCG (> 12 months): 10% above ₹1 lakh
+- Same as direct equity taxation
+- SIP each installment treated separately
+
+**Debt Mutual Funds:**
+- STCG (< 36 months): As per tax slab
+- LTCG (> 36 months): 20% with indexation
+- Indexation reduces taxable gains
+- Better than FDs for higher tax brackets
+
+**Hybrid Funds:**
+- Equity-oriented (>65% equity): Equity taxation
+- Debt-oriented (<65% equity): Debt taxation
+- Conservative hybrid: Debt taxation
+- Aggressive hybrid: Equity taxation
+
+**ELSS Tax Benefits:**
+- Deduction up to ₹1.5 lakh under 80C
+- 3-year lock-in period
+- LTCG tax after lock-in
+- Better than traditional tax-saving options
+
+**Tax Efficiency Tips:**
+- Choose growth option over dividend
+- Use LTCG exemption of ₹1 lakh
+- Systematic Withdrawal Plan (SWP) for tax efficiency
+- Switch between funds to harvest losses`,
+      keyPoints: [
+        'Equity funds: Same as equity taxation',
+        'Debt funds: Indexation benefit for LTCG',
+        'ELSS offers 80C deduction',
+        'Growth option more tax efficient'
+      ],
+      examples: [
+        'HDFC Equity Fund held for 2 years: 10% LTCG above ₹1 lakh',
+        'Debt fund with indexation: Effective tax much lower than 20%'
+      ]
+    }
+  ],
+  'crypto-blockchain': [
+    {
+      title: 'Understanding Blockchain Technology',
+      content: `Blockchain is a revolutionary technology that underpins cryptocurrencies and many modern financial applications.
+
+**What is Blockchain?**
+Think of blockchain as a digital ledger (accounting book) that's shared across thousands of computers worldwide. Every transaction is recorded in "blocks" that are linked together in a "chain."
+
+**Key Features:**
+- **Decentralized:** No single authority controls it
+- **Transparent:** All transactions are publicly visible
+- **Immutable:** Once recorded, transactions cannot be changed
+- **Secure:** Cryptographic protection against fraud
+
+**How It Works:**
+1. Someone initiates a transaction
+2. The transaction is broadcast to the network
+3. Network participants validate the transaction
+4. Once verified, it's added to a block
+5. The block is added to the chain permanently
+
+**Real-World Applications:**
+- Cryptocurrencies (Bitcoin, Ethereum)
+- Smart contracts
+- Supply chain tracking
+- Digital identity verification
+- Voting systems`,
+      keyPoints: [
+        'Blockchain = Distributed digital ledger',
+        'Decentralized, transparent, immutable',
+        'Secured by cryptography',
+        'Powers cryptocurrencies and more'
+      ],
+      examples: [
+        'Bitcoin uses blockchain to record all transactions',
+        'Ethereum blockchain enables smart contracts',
+        'Supply chains use blockchain to track products from origin to consumer'
+      ],
+      quiz: {
+        question: 'What makes blockchain technology secure and trustworthy?',
+        options: [
+          'Central authority control',
+          'Cryptographic protection and decentralization',
+          'Only banks can access it',
+          'Government regulation'
+        ],
+        correctAnswer: 1,
+        explanation: 'Blockchain security comes from cryptographic protection and its decentralized nature, eliminating single points of failure.'
+      }
+    },
+    {
+      title: 'Cryptocurrency Basics & Major Coins',
+      content: `Cryptocurrency is digital money that uses blockchain technology for secure, decentralized transactions.
+
+**Bitcoin (BTC) - The Pioneer:**
+- First cryptocurrency (2009)
+- Digital gold and store of value
+- Limited supply: 21 million coins
+- Proof of Work consensus mechanism
+
+**Ethereum (ETH) - Smart Contract Platform:**
+- Programmable blockchain
+- Enables decentralized applications (dApps)
+- Smart contracts automate agreements
+- Foundation for DeFi and NFTs
+
+**Other Major Cryptocurrencies:**
+- **Binance Coin (BNB):** Exchange utility token
+- **Cardano (ADA):** Research-driven blockchain
+- **Solana (SOL):** High-speed blockchain
+- **Polygon (MATIC):** Ethereum scaling solution
+
+**Types of Cryptocurrencies:**
+1. **Payment Coins:** Bitcoin, Litecoin
+2. **Platform Tokens:** Ethereum, Cardano
+3. **Utility Tokens:** BNB, LINK
+4. **Stablecoins:** USDT, USDC
+5. **Meme Coins:** Dogecoin, Shiba Inu
+
+**Key Metrics to Understand:**
+- Market Cap = Price × Circulating Supply
+- Trading Volume (24h)
+- Total Supply vs Circulating Supply
+- Price volatility and historical performance`,
+      keyPoints: [
+        'Bitcoin: Digital gold, store of value',
+        'Ethereum: Smart contracts and dApps',
+        'Different types serve different purposes',
+        'Market cap indicates overall value'
+      ],
+      examples: [
+        'Bitcoin reached $65,000 in 2021 peak',
+        'Ethereum enables DeFi protocols like Uniswap',
+        'Stablecoins maintain $1 value for trading pairs'
+      ]
+    },
+    {
+      title: 'Crypto Trading & Indian Regulations',
+      content: `India has established a regulatory framework for cryptocurrency trading and taxation.
+
+**Current Indian Crypto Status (2024):**
+- Legal to buy, sell, and hold cryptocurrencies
+- 30% tax on crypto gains (highest tax rate)
+- 1% TDS on crypto transactions above ₹10,000
+- No set-off of losses allowed
+- All exchanges must be registered with authorities
+
+**Major Indian Crypto Exchanges:**
+- **WazirX:** Most popular Indian platform
+- **CoinDCX:** Wide range of cryptocurrencies
+- **ZebPay:** User-friendly interface
+- **CoinSwitch Kuber:** Simplified trading
+- **Binance:** Global platform with INR support
+
+**Crypto Tax Implications:**
+- **Gains:** 30% flat tax rate
+- **TDS:** 1% deducted at source on transactions
+- **Losses:** Cannot be set off against other income
+- **Mining:** Treated as business income
+- **Gifts:** Taxable in recipient's hands
+
+**Risk Management in Crypto:**
+- Extreme volatility (can lose 80%+ value)
+- Regulatory uncertainty
+- Technology risks and hacks
+- Only invest money you can afford to lose
+- Dollar-cost averaging for regular investment
+- Secure storage in hardware wallets
+
+**Future Outlook:**
+- Central Bank Digital Currency (CBDC) development
+- Possible clearer regulations
+- Growing institutional adoption
+- Integration with traditional finance`,
+      keyPoints: [
+        '30% tax on all crypto gains in India',
+        '1% TDS on transactions above ₹10,000',
+        'Use registered Indian exchanges',
+        'Manage risks due to high volatility'
+      ],
+      examples: [
+        'If you make ₹1 lakh profit from crypto, tax = ₹30,000',
+        'WazirX and CoinDCX are popular Indian platforms',
+        'Bitcoin dropped 80% from peak in previous cycles'
+      ]
+    }
+  ],
+  'behavioral-finance': [
+    {
+      title: 'Common Cognitive Biases in Investing',
+      content: `Our brains are wired with shortcuts (biases) that helped survival but can hurt investment decisions.
+
+**Confirmation Bias:**
+We seek information that confirms our existing beliefs and ignore contradictory evidence.
+- *Example:* Loving a stock so much you only read positive news about it
+- *Solution:* Actively seek opposing viewpoints and criticism
+
+**Loss Aversion:**
+Losing money feels worse than gaining the same amount feels good (2:1 ratio).
+- *Example:* Holding losing stocks too long, selling winners too early
+- *Solution:* Set stop-losses and profit targets in advance
+
+**Overconfidence Bias:**
+Believing we're better at picking stocks than we actually are.
+- *Example:* Thinking you can time the market perfectly
+- *Solution:* Track your performance vs index funds honestly
+
+**Anchoring Bias:**
+Over-relying on the first piece of information encountered.
+- *Example:* A stock's 52-week high becomes your "anchor" price
+- *Solution:* Focus on current fundamentals, not past prices
+
+**Herd Mentality:**
+Following the crowd without independent analysis.
+- *Example:* Buying during bubbles, selling during crashes
+- *Solution:* Develop contrarian thinking and independent research
+
+**Recency Bias:**
+Giving more weight to recent events over historical patterns.
+- *Example:* Thinking current market trends will continue forever
+- *Solution:* Study long-term historical data and cycles`,
+      keyPoints: [
+        'Confirmation bias: Seeking only supporting evidence',
+        'Loss aversion: Losses hurt 2x more than gains help',
+        'Overconfidence: Thinking we can beat the market',
+        'Herd mentality: Following the crowd blindly'
+      ],
+      examples: [
+        'Dot-com bubble: Everyone thought tech stocks only go up',
+        '2008 crash: Herd selling led to panic and overshooting',
+        'COVID crash: Recency bias made people think markets would keep falling'
+      ],
+      quiz: {
+        question: 'Which bias causes investors to hold losing stocks too long?',
+        options: [
+          'Confirmation bias',
+          'Loss aversion',
+          'Overconfidence bias',
+          'Anchoring bias'
+        ],
+        correctAnswer: 1,
+        explanation: 'Loss aversion makes losing money feel worse than gaining feels good, causing investors to hold losers hoping to avoid realizing losses.'
+      }
+    },
+    {
+      title: 'Emotional Control & Market Psychology',
+      content: `Emotions are the biggest enemy of successful investing. Markets are driven by collective emotions.
+
+**The Fear & Greed Cycle:**
+- **Euphoria:** "This time is different" - Market peaks
+- **Anxiety:** First signs of trouble - Smart money exits
+- **Denial:** "It's just a correction" - Hope remains
+- **Fear:** Reality sets in - Panic selling begins
+- **Desperation:** "Everything is worthless" - Market bottoms
+- **Hope:** "Maybe it's getting better" - Recovery starts
+- **Relief:** "We're back" - Confidence returns
+- **Optimism:** "Good times ahead" - Cycle repeats
+
+**Common Emotional Mistakes:**
+1. **FOMO (Fear of Missing Out):** Buying at peaks
+2. **Panic Selling:** Selling at bottoms during crashes
+3. **Revenge Trading:** Trying to make back losses quickly
+4. **Analysis Paralysis:** Over-thinking and missing opportunities
+5. **Hot-hand Fallacy:** Believing winning streaks will continue
+
+**Building Emotional Discipline:**
+- **Systematic Approach:** Follow predefined rules, not emotions
+- **Position Sizing:** Never risk more than you can afford to lose
+- **Regular Reviews:** Monthly portfolio checkups, not daily obsessing
+- **Meditation/Mindfulness:** Develop emotional awareness
+- **Journaling:** Record why you made each investment decision
+
+**Warren Buffett's Wisdom:**
+"Be fearful when others are greedy, and greedy when others are fearful."
+This means buying when markets crash and being cautious during bubbles.`,
+      keyPoints: [
+        'Markets cycle through fear and greed emotions',
+        'FOMO and panic are the biggest wealth destroyers',
+        'Systematic approach beats emotional decisions',
+        'Buy when others are fearful'
+      ],
+      examples: [
+        '2020 COVID crash: Best buying opportunity in decade',
+        '2021 meme stock craze: FOMO led to massive losses',
+        'Warren Buffett bought heavily during 2008 crisis'
+      ]
+    },
+    {
+      title: 'Building Systematic Decision-Making',
+      content: `Successful investors follow systems and processes, not emotions or hunches.
+
+**Creating Your Investment System:**
+
+**1. Define Your Investment Goals:**
+- Time horizon (1 year, 5 years, 20 years)
+- Risk tolerance (conservative, moderate, aggressive)
+- Return expectations (realistic, not greedy)
+- Purpose (retirement, house, children's education)
+
+**2. Develop Stock Selection Criteria:**
+- Fundamental requirements (P/E < 25, ROE > 15%)
+- Quality factors (debt/equity < 0.5, consistent growth)
+- Valuation metrics (PEG ratio, P/B ratio)
+- Business understanding (only invest in what you understand)
+
+**3. Position Sizing Rules:**
+- Never put more than 5-10% in one stock
+- Smaller positions for riskier bets
+- Larger positions for high-conviction ideas
+- Cash reserves for opportunities
+
+**4. Entry and Exit Rules:**
+- Buy when stock meets all criteria
+- Set stop-loss at 20% below entry
+- Take profits at 50-100% gains or when fundamentals deteriorate
+- Rebalance portfolio quarterly
+
+**5. Review and Improvement:**
+- Monthly performance vs benchmark
+- Quarterly strategy review
+- Annual goal reassessment
+- Learn from both wins and losses
+
+**Tools for Systematic Investing:**
+- **Screeners:** Filter stocks by your criteria
+- **Watchlists:** Track potential investments
+- **Portfolio Trackers:** Monitor performance
+- **Alerts:** Get notified of significant changes
+- **Calendars:** Regular review schedules
+
+**Backtesting Your System:**
+Test your strategy on historical data to see how it would have performed. This builds confidence and reveals weaknesses before risking real money.`,
+      keyPoints: [
+        'Define clear goals and criteria upfront',
+        'Use position sizing to manage risk',
+        'Set entry/exit rules before investing',
+        'Regular review and improvement essential'
+      ],
+      examples: [
+        'Peter Lynch: Only invest in companies you understand',
+        'Benjamin Graham: Buy when P/E < 15, sell when overvalued',
+        'SIP investors: Systematic monthly investing beats timing'
+      ]
     }
   ]
-  // Add more lesson content for other modules...
 };
 
 interface StockMarketEducationProps {
@@ -375,7 +1511,7 @@ export const StockMarketEducation = ({ onModuleComplete }: StockMarketEducationP
     const savedProgress = localStorage.getItem('gyani-education-progress');
     if (savedProgress) {
       try {
-        const progress = JSON.parse(savedProgress);
+        const progress: Record<string, boolean> = JSON.parse(savedProgress);
         setModules(prev => prev.map(module => ({
           ...module,
           completed: progress[module.id] || false
@@ -389,7 +1525,7 @@ export const StockMarketEducation = ({ onModuleComplete }: StockMarketEducationP
   // Save progress to localStorage
   const saveProgress = (moduleId: string, completed: boolean) => {
     const savedProgress = localStorage.getItem('gyani-education-progress');
-    let progress = {};
+    let progress: Record<string, boolean> = {};
     
     if (savedProgress) {
       try {

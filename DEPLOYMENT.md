@@ -489,5 +489,3 @@ If you encounter issues during deployment:
 5. Verify all dependencies are installed
 
 ---
-
-**🌟 Congratulations! Your Gyani application is now live and helping users learn about finance!**
